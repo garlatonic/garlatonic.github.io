@@ -76,6 +76,9 @@ export default function About() {
               <Link href="/career/" target="_blank" rel="noopener noreferrer" aria-label="경력기술서 (새 탭)">
                 경력기술서 <span aria-hidden="true">↗</span>
               </Link>
+              <Link href="/cover-letter/" target="_blank" rel="noopener noreferrer" aria-label="자기소개서 (새 탭)">
+                자기소개서 <span aria-hidden="true">↗</span>
+              </Link>
             </S.ProjectLinks>
           )}
         </section>
