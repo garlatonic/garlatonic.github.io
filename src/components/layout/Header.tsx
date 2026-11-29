@@ -14,6 +14,7 @@ const links = [
     ? [
         { href: "/resume/", label: "Resume", newTab: true },
         { href: "/career/", label: "Career", newTab: true },
+        { href: "/cover-letter/", label: "Cover Letter", newTab: true },
       ]
     : []),
 ];

@@ -1,0 +1,178 @@
+:global(.document-sheet):has(> .letter) {
+  max-width: 210mm;
+  padding: 0;
+}
+
+.tools {
+  padding: 12px clamp(20px, 6vw, 15mm);
+  background: #f4f4f5;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions button {
+  padding: 8px 14px;
+  border: 1px solid #bdbdbd;
+  border-radius: 5px;
+  background: white;
+  color: #272727;
+  font: inherit;
+  cursor: pointer;
+}
+
+.actions button:hover { background: #ededed; }
+
+.editor { margin-top: 16px; }
+.editor label { font-weight: 700; }
+.editor p { margin-block: 4px 8px; }
+
+.editor textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  resize: vertical;
+  border: 1px solid #a3a3a3;
+  border-radius: 5px;
+  font: 14px/1.5 monospace;
+}
+
+.error { color: #9b2020; }
+.status:not(:empty) { margin-top: 8px; }
+
+.letter {
+  --inset: 15mm;
+  color: #272727;
+  font-size: 12px;
+  line-height: 1.85;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.banner {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 21mm var(--inset) 7mm;
+  background: #383838;
+  color: white;
+}
+
+.banner h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.banner span {
+  color: #e8e8e8;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.content {
+  padding: 11mm var(--inset) 16mm;
+}
+
+.section + .section {
+  margin-top: 12mm;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  padding-block: 6px;
+  border-top: 1px solid #474747;
+  border-bottom: 1px solid #d5d5d5;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.passage {
+  margin-top: 16px;
+}
+
+.passage h3 {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.passage p + p {
+  margin-top: 10px;
+}
+
+.passage p { white-space: pre-line; }
+
+.characterCount {
+  flex: none;
+  color: #666;
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Generated labels stay separate from the letter's selectable and copied text. */
+.characterCount::after { content: attr(data-label); }
+
+.signature {
+  padding: 0 var(--inset) 9mm;
+  border-bottom: 5mm solid #383838;
+  text-align: right;
+}
+
+.signature p:first-child {
+  padding-top: 10px;
+  border-top: 1px solid #777;
+}
+
+.signature p + p { margin-top: 6px; }
+
+.signature strong {
+  margin-left: 6px;
+  font-size: 14px;
+}
+
+@media screen and (max-width: 48rem) {
+  .letter { --inset: clamp(20px, 6vw, 15mm); }
+  .banner { padding-block: 44px 22px; }
+  .banner h1 { font-size: 28px; }
+  .content { padding-block: 28px 0; }
+  .section + .section { margin-top: 28px; }
+  .signature { margin-top: 36px; }
+}
+
+@page cover-letter {
+  size: A4;
+  margin: 16mm 0 0;
+}
+
+@page cover-letter:first {
+  margin-top: 0;
+}
+
+@media print {
+  .tools { display: none; }
+  :global(.document-page):has(.letter) { page: cover-letter; }
+  .letter {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-block-size: 297mm;
+    /* The first sheet uses all 297mm. Each following sheet has a 16mm top margin. */
+    block-size: calc-size(auto, 16mm + round(up, size - 16mm, 281mm));
+    print-color-adjust: exact;
+  }
+  .letterBody { display: contents; }
+  .signature { align-self: end; }
+  .passage, .signature { break-inside: avoid; }
+}
