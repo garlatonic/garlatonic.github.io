@@ -9,6 +9,34 @@ type CareerProjectDetail = {
   achievements: string[] | { title: string; groups: DetailGroup[] };
 };
 
+export const companyDetails: Partial<Record<string, {
+  summary: string;
+  responsibilities: DetailGroup[];
+  technologies: string[];
+}>> = {
+  '(주)모리엔티드': {
+    summary: '영업 제안에 활용할 Shopify 데모 스토어를 구축하고, 자사 홈페이지와 고객사 이벤트 페이지를 유지보수하고 있습니다.',
+    responsibilities: [
+      {
+        title: 'Shopify 데모 스토어 기획 및 구축',
+        items: [
+          '영업용 레퍼런스로 활용할 자체 데모 스토어의 기획·디자인·UI 구현·QA 담당',
+          'Shopify 테마에서 커스터마이징할 수 있는 범위를 검토하고 Liquid 테마 개발 환경 구성',
+          '후속 구축에 활용할 수 있도록 테마 구축 절차와 작업 기준을 문서화',
+        ],
+      },
+      {
+        title: '웹 UI 개발 및 유지보수',
+        items: [
+          '자사 홈페이지의 UI를 개선하고 타 부서 요청에 맞춰 기존 코드를 분석·수정',
+          '고객사 이벤트 당첨자 조회 기능에서 개인정보 노출 문제를 발견해 전화번호 마스킹을 강화하고 조회 로직을 수정',
+        ],
+      },
+    ],
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Liquid', 'Shopify', '아임웹'],
+  },
+};
+
 export const companyAchievements: Partial<Record<string, DetailGroup[]>> = {
   케이에이치이노베이션: [
     {
